@@ -1,0 +1,29 @@
+Rahul Sharma
+rahul.sharma@example.com | +91 98765 43210 | linkedin.com/in/rahulsharma | github.com/rahulsharma
+
+Summary
+Full stack developer with 2 years of experience building web applications with React, Node.js and SQL. Passionate about AI/ML features in products.
+
+Skills
+JavaScript, TypeScript, React, Redux, HTML, CSS, Tailwind CSS, Node.js, Express.js, REST API, PostgreSQL, MongoDB, Python, scikit-learn, pandas, Docker, Git, JWT
+
+Experience
+Software Developer, TechNova Solutions, 2023 - Present
+- Built a React dashboard used by 5,000 users, reducing load time by 40%
+- Developed REST APIs in Node.js and Express.js with JWT authentication
+- Designed PostgreSQL schemas and optimised queries, cutting report time by 30%
+- Deployed services using Docker and GitHub Actions CI/CD
+
+Full Stack Intern, ByteWorks, 2022 - 2023
+- Implemented an ML scoring service in Python (scikit-learn) for candidate ranking
+- Automated data cleaning with pandas, saving 6 hours per week
+
+Projects
+AI Resume Analyzer - React + Node + Python, TF-IDF matching, 92% accuracy on test set
+Expense Tracker - MERN stack with charts and budget alerts
+
+Education
+B.Tech in Computer Science, 2022
+
+Certifications
+Programming Foundations, JavaScript Essentials, Node JS, React JS - Getting started

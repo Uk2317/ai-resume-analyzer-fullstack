@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# environment
+.env
+.env.local
+.env.*.local
+
+# database (recreated + seeded on boot)
+server/data/
+*.db
+*.db-wal
+*.db-shm
+
+# generated ML model (trained automatically on first run)
+*.joblib
+
+# build output
+dist/
+build/
+client/dist/
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+
+# playwright
+test-results/
+playwright-report/

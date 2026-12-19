@@ -1,0 +1,16 @@
+{
+  "samples": 2560,
+  "classes": [
+    "AI Engineer (LLM)",
+    "Backend Developer",
+    "Data Analyst",
+    "Data Scientist",
+    "DevOps Engineer",
+    "Frontend Developer",
+    "Full Stack Developer",
+    "ML Engineer"
+  ],
+  "cv_accuracy_mean": 0.9941,
+  "cv_accuracy_std": 0.0017,
+  "model_path": "/home/user/ai-resume-analyzer-fullstack/ml-service/models/role_classifier.joblib"
+}

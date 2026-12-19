@@ -1,0 +1,52 @@
+{
+  "roles": [
+    {
+      "id": "frontend",
+      "title": "Frontend Developer",
+      "core_skills": ["HTML", "CSS", "JavaScript", "React", "Responsive Design", "Redux", "Tailwind CSS", "REST API", "Git", "TypeScript", "Figma", "Jest"],
+      "summary": "Builds accessible, responsive user interfaces with React, HTML, CSS and JavaScript."
+    },
+    {
+      "id": "backend",
+      "title": "Backend Developer",
+      "core_skills": ["Node.js", "Express.js", "REST API", "SQL", "PostgreSQL", "Authentication", "JWT", "Docker", "Git", "Microservices", "Redis", "ORM", "Python"],
+      "summary": "Designs APIs, database schemas and server-side business logic."
+    },
+    {
+      "id": "fullstack",
+      "title": "Full Stack Developer",
+      "core_skills": ["HTML", "CSS", "JavaScript", "React", "Node.js", "Express.js", "REST API", "SQL", "MongoDB", "Git", "Authentication", "Docker", "TypeScript", "Python"],
+      "summary": "Owns features end to end: React frontend, Node/Express backend and SQL database."
+    },
+    {
+      "id": "data_analyst",
+      "title": "Data Analyst",
+      "core_skills": ["SQL", "Python", "Pandas", "NumPy", "Data Visualization", "Statistics", "Matplotlib", "Seaborn", "A/B Testing", "Database Design", "Communication"],
+      "summary": "Turns raw data into dashboards, SQL reports and business insights."
+    },
+    {
+      "id": "data_scientist",
+      "title": "Data Scientist",
+      "core_skills": ["Python", "Machine Learning", "Pandas", "NumPy", "Scikit-learn", "Statistics", "Feature Engineering", "Model Evaluation", "Data Visualization", "SQL", "NLP", "Jupyter"],
+      "summary": "Frames business problems as ML problems and ships evaluated models."
+    },
+    {
+      "id": "ml_engineer",
+      "title": "ML Engineer",
+      "core_skills": ["Python", "Machine Learning", "Deep Learning", "TensorFlow", "PyTorch", "Scikit-learn", "Docker", "Feature Engineering", "Model Evaluation", "FastAPI", "NumPy", "Pandas", "CI/CD"],
+      "summary": "Productionises models: training pipelines, serving APIs and monitoring."
+    },
+    {
+      "id": "ai_engineer",
+      "title": "AI Engineer (LLM)",
+      "core_skills": ["Python", "LLM", "Prompt Engineering", "RAG", "LangChain", "Hugging Face", "Transformers", "NLP", "FastAPI", "Vector Database", "Docker", "Machine Learning"],
+      "summary": "Builds LLM powered features: RAG pipelines, agents and prompt evaluation."
+    },
+    {
+      "id": "devops",
+      "title": "DevOps Engineer",
+      "core_skills": ["Docker", "Kubernetes", "CI/CD", "AWS", "Linux", "Nginx", "Terraform", "Monitoring", "Git", "GitHub", "Python", "Caching"],
+      "summary": "Automates build, deployment and infrastructure reliability."
+    }
+  ]
+}

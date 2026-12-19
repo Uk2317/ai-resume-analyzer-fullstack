@@ -1,0 +1,16 @@
+{
+  "name": "ai-resume-analyzer-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Resume Analyzer & Job Matcher — React + Node.js + Python + SQL + ML",
+  "keywords": ["react", "nodejs", "express", "python", "fastapi", "scikit-learn", "sql", "ai", "machine-learning", "fullstack"],
+  "license": "MIT",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev:ml": "cd ml-service && .venv/bin/uvicorn main:app --reload --port 8001",
+    "build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed"
+  }
+}
