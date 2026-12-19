@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Express + SQLite API for the AI Resume Analyzer",
   "main": "src/index.js",
+  "engines": { "node": ">=18 <23" },
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",

@@ -1,7 +1,10 @@
 import axios from "axios";
 import FormData from "form-data";
 
-const BASE_URL = process.env.ML_SERVICE_URL || "http://127.0.0.1:8001";
+// Render injects a bare hostname (e.g. resumeiq-ml.onrender.com); local dev uses
+// a full URL. Normalise both to a scheme + host.
+const RAW_BASE = process.env.ML_SERVICE_URL || "http://127.0.0.1:8001";
+const BASE_URL = /^https?:\/\//i.test(RAW_BASE) ? RAW_BASE.replace(/\/$/, "") : `https://${RAW_BASE}`;
 const client = axios.create({ baseURL: BASE_URL, timeout: 60_000 });
 
 function friendlyError(error) {

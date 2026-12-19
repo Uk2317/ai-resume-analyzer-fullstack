@@ -1,7 +1,17 @@
 import axios from "axios";
 
-// The browser talks to the Vite origin only; Vite proxies /api to Express.
-export const api = axios.create({ baseURL: "/api", timeout: 90_000 });
+/**
+ * API base URL.
+ *
+ *  - Local dev: empty -> "/api", which Vite proxies to http://127.0.0.1:4000
+ *  - Deployed:  set VITE_API_BASE_URL to the public API origin, e.g.
+ *               VITE_API_BASE_URL=https://resumeiq-api.onrender.com
+ *               -> becomes https://resumeiq-api.onrender.com/api
+ */
+const configuredBase = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/$/, "");
+export const API_BASE_URL = configuredBase ? `${configuredBase}/api` : "/api";
+
+export const api = axios.create({ baseURL: API_BASE_URL, timeout: 90_000 });
 
 const TOKEN_KEY = "resumeiq_token";
 

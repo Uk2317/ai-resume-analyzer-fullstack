@@ -40,3 +40,7 @@ npm-debug.log*
 # playwright
 test-results/
 playwright-report/
+
+# vercel
+.vercel/
+.env*.local
