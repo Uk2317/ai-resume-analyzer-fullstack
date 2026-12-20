@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { q } from "./db.js";
-import { analyzeText, matchResume, mlHealth } from "./services/mlClient.js";
+import { analyzeText, matchResume } from "./services/mlClient.js";
 
 export const DEMO_EMAIL = "demo@resumeai.dev";
 export const DEMO_PASSWORD = "Demo@123";
@@ -78,22 +78,24 @@ Certifications
 Programming Foundations, JavaScript Essentials, Node JS, React JS - Getting started, Introduction to Databases
 `;
 
-// The API and the ML service boot at the same time, and on a cold start the
-// Python service can take a minute to answer. Wait for it (in the background,
-// after the HTTP server is listening) so the demo resume is always seeded
-// instead of silently skipped.
-const ML_READY_ATTEMPTS = 30; // 30 × 10 s ≈ 5 minutes
-const ML_READY_INTERVAL_MS = 10_000;
+// The API and the ML service boot at the same time, and a free ML instance can
+// take several minutes to answer. Retry the analysis itself: each attempt is a
+// real 60 s request, which keeps the wake-up request alive instead of probing
+// with a 3 s timeout that fails before the Python service is listening.
+const ML_ATTEMPTS = 10;
+const ML_RETRY_DELAY_MS = 10_000;
 
-async function waitForMl() {
-  for (let attempt = 1; attempt <= ML_READY_ATTEMPTS; attempt += 1) {
-    if ((await mlHealth()).up) return true;
-    if (attempt === 1) {
-      console.log("  Seed    →  waiting for the ML service to wake up before analysing the sample resume");
+async function analyseSampleResume() {
+  for (let attempt = 1; attempt <= ML_ATTEMPTS; attempt += 1) {
+    try {
+      return await analyzeText({ text: SAMPLE_RESUME });
+    } catch (error) {
+      if (attempt === ML_ATTEMPTS) throw error;
+      console.log(`  Seed    →  ML service not ready (attempt ${attempt}/${ML_ATTEMPTS}), retrying in 10 s`);
+      await new Promise((resolve) => setTimeout(resolve, ML_RETRY_DELAY_MS));
     }
-    await new Promise((resolve) => setTimeout(resolve, ML_READY_INTERVAL_MS));
   }
-  return false;
+  return null;
 }
 
 export async function seed({ force = false } = {}) {
@@ -121,16 +123,11 @@ export async function seed({ force = false } = {}) {
     );
   }
 
-  // ---- sample resume (needs the ML service; wait for it to wake on cold starts)
+  // ---- sample resume (needs the ML service; retried while it wakes up)
   const resumeCount = q.get("SELECT COUNT(*) AS count FROM resumes WHERE user_id = ?", [user.id]).count;
   if (resumeCount === 0) {
-    if (!(await waitForMl())) {
-      console.log("  Seed    →  ML service never came up, sample resume skipped (it will not retry until the next restart)");
-      return true;
-    }
-
     try {
-      const analysis = await analyzeText({ text: SAMPLE_RESUME });
+      const analysis = await analyseSampleResume();
       const result = q.run(
         `INSERT INTO resumes
            (user_id, filename, file_type, file_size, raw_text, candidate_name, email, phone,
